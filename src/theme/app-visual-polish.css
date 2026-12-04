@@ -539,3 +539,268 @@ textarea {
   #root .inx-logo-lockup[data-logo-variant='lockup'] > .inx-logo-image { width: 34px !important; min-width: 34px; max-width: 34px !important; height: 38px !important; }
   #root .inx-logo-wordmark-text { font-size: 17px; }
 }
+
+
+/* Dashboard treatment inspired by the supplied desktop and phone mockup. */
+:root {
+  --inx-brand-copper: #b96f3b;
+  --inx-brand-copper-soft: #fff2e8;
+  --inx-brand-copper-ink: #8c4b28;
+  --inx-app-header: #071b3d;
+}
+
+:root[data-theme='dark'] {
+  --inx-brand-copper: #e0a071;
+  --inx-brand-copper-soft: #3b2a22;
+  --inx-brand-copper-ink: #f0bd96;
+}
+
+#root .mobile-shell > .app-header.s8-header {
+  min-height: 72px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.12) !important;
+  background: var(--inx-app-header) !important;
+  color: #f5f8fc !important;
+  box-shadow: 0 8px 24px rgba(4,18,39,.12) !important;
+  backdrop-filter: none !important;
+}
+
+#root .mobile-shell .app-header .inx-logo-wordmark-text {
+  color: #f5f8fc !important;
+}
+
+#root .mobile-shell .app-header .s8-hello strong,
+#root .mobile-shell .app-header .s8-hello small {
+  color: #f5f8fc !important;
+}
+
+#root .mobile-shell .app-header .s8-hello small { opacity: .76; }
+
+#root .mobile-shell .s8-actions > :is(button, a) {
+  border-color: rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.08) !important;
+  color: #f5f8fc !important;
+}
+
+#root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary {
+  width: 232px !important;
+  max-width: 232px !important;
+  border: 0 !important;
+  border-inline-start: 1px solid rgba(255,255,255,.1) !important;
+  background: linear-gradient(180deg, #071b3d 0%, #09284b 100%) !important;
+  box-shadow: 8px 0 30px rgba(4,18,39,.12) !important;
+}
+
+#root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary > a {
+  margin-block: 2px !important;
+  border-radius: 10px !important;
+  color: #d7e1ef !important;
+}
+
+#root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary > a svg {
+  color: #d89059 !important;
+}
+
+#root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary > a[aria-current='page'] {
+  background: linear-gradient(100deg, rgba(185,111,59,.34), rgba(185,111,59,.16)) !important;
+  box-shadow: inset 3px 0 0 #df9864 !important;
+  color: #fff !important;
+}
+
+#root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary > a[aria-current='page'] svg {
+  color: #f0ad79 !important;
+}
+
+#root .mobile-shell.view-mode-desktop .app-body {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 26px clamp(22px, 2.6vw, 42px) 34px !important;
+  background: var(--app-bg, #f2f6fb);
+}
+
+#root .mobile-shell .app-body > .insurnex-dashboard-page {
+  width: 100%;
+  max-width: none;
+  padding-top: 8px;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-header {
+  min-height: 56px;
+  padding-bottom: 16px !important;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-header h2 {
+  color: var(--app-text, var(--inx-text)) !important;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-header .eyebrow {
+  color: var(--inx-brand-copper) !important;
+  letter-spacing: .03em;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 98px;
+  padding: 16px;
+  border: 1px solid var(--app-line, var(--inx-border));
+  border-radius: 14px;
+  background: var(--app-surface, #fff);
+  color: var(--app-text, var(--inx-text));
+  text-decoration: none;
+  box-shadow: 0 2px 9px rgba(7,27,61,.055);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpi:hover,
+#root .insurnex-dashboard-page .inx-dashboard-kpi:focus-visible {
+  border-color: var(--inx-brand-copper) !important;
+  box-shadow: 0 8px 20px rgba(7,27,61,.1) !important;
+  transform: translateY(-1px);
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpi-icon {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--inx-brand-copper) 18%, transparent);
+  border-radius: 12px;
+  background: var(--inx-brand-copper-soft);
+  color: var(--inx-brand-copper) !important;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpi-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpi-copy small {
+  color: var(--app-muted, var(--inx-muted)) !important;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+#root .insurnex-dashboard-page .inx-dashboard-kpi-copy strong {
+  color: var(--app-text, var(--inx-text));
+  font-size: clamp(21px, 2vw, 27px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+}
+
+#root .insurnex-dashboard-page .inx-insurtech-ai-promo {
+  border: 1px solid color-mix(in srgb, var(--inx-brand-copper) 18%, var(--app-line));
+  background: linear-gradient(115deg, var(--inx-brand-copper-soft), var(--app-surface) 72%) !important;
+  box-shadow: none !important;
+}
+
+#root .insurnex-dashboard-page .inx-insurtech-ai-eyebrow,
+#root .insurnex-dashboard-page .inx-insurtech-ai-arrow {
+  color: var(--inx-brand-copper) !important;
+}
+
+#root .insurnex-dashboard-page .inx-hero-panel {
+  border: 1px solid #102b4d !important;
+  border-radius: 17px !important;
+  background: linear-gradient(125deg, #071b3d 0%, #103e73 100%) !important;
+  color: #f6f9fd !important;
+  box-shadow: 0 12px 28px rgba(7,27,61,.13) !important;
+}
+
+#root .insurnex-dashboard-page .inx-hero-panel :is(.title-group,.metric,.metric-label,.metric-delta,.info,.hero-foot) {
+  color: #edf5ff !important;
+}
+
+#root .insurnex-dashboard-page .inx-hero-panel .hero-bar {
+  background: rgba(255,255,255,.18) !important;
+}
+
+#root .insurnex-dashboard-page .inx-hero-panel .hero-bar span {
+  background: linear-gradient(90deg, #14bce5, #56a8ff) !important;
+}
+
+#root .insurnex-dashboard-page .inx-chart-card,
+#root .insurnex-dashboard-page .inx-list-item {
+  border-radius: 14px !important;
+  box-shadow: 0 2px 9px rgba(7,27,61,.055) !important;
+}
+
+#root .insurnex-dashboard-page .inx-section-head h2 {
+  color: var(--app-text, var(--inx-text)) !important;
+}
+
+#root .insurnex-dashboard-page .inx-section-link {
+  color: var(--inx-brand-copper-ink) !important;
+}
+
+:root[data-theme='dark'] #root .insurnex-dashboard-page .inx-dashboard-kpi {
+  box-shadow: 0 3px 12px rgba(0,0,0,.16);
+}
+
+:root[data-theme='dark'] #root .insurnex-dashboard-page .inx-insurtech-ai-promo {
+  background: linear-gradient(115deg, #3b2a22, var(--app-surface) 72%) !important;
+}
+
+@media (max-width: 1023px) {
+  #root .mobile-shell.view-mode-desktop .app-body {
+    grid-column: 1 / -1 !important;
+    padding: 16px 14px 110px !important;
+  }
+
+  #root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary {
+    width: min(456px, calc(100% - 20px)) !important;
+    max-width: 456px !important;
+    border: 1px solid var(--app-line, var(--inx-border)) !important;
+    background: var(--app-surface, #fff) !important;
+    box-shadow: 0 8px 26px rgba(10,25,41,.12) !important;
+  }
+
+  #root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary > a {
+    color: var(--app-muted, var(--inx-app-muted)) !important;
+  }
+
+  #root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary > a svg {
+    color: var(--app-muted, var(--inx-app-muted)) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  #root .mobile-shell > .app-header.s8-header {
+    min-height: calc(64px + env(safe-area-inset-top, 0px)) !important;
+    padding-inline: 14px !important;
+  }
+
+  #root .insurnex-dashboard-page .inx-dashboard-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 15px;
+  }
+
+  #root .insurnex-dashboard-page .inx-dashboard-kpi {
+    min-height: 84px;
+    gap: 9px;
+    padding: 12px 10px;
+  }
+
+  #root .insurnex-dashboard-page .inx-dashboard-kpi-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  #root .insurnex-dashboard-page .inx-dashboard-kpi-copy small { font-size: 10.5px; }
+  #root .insurnex-dashboard-page .inx-dashboard-kpi-copy strong { font-size: 21px; }
+  #root .insurnex-dashboard-page .inx-insurtech-ai-promo { min-height: 116px; }
+}

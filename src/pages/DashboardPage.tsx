@@ -281,6 +281,33 @@ export default function DashboardPage() {
           {(settings.features.tasks && planFeatures.tasks) && <Link to="/tasks" className="inx-scope-pill"><ListTodo size={14} />{data.tasks.length} مهام</Link>}
         </div>
 
+        <section className="inx-dashboard-kpis" aria-label="مؤشرات لوحة التحكم">
+          {showClientMetric && (
+            <Link to="/clients" className="inx-dashboard-kpi">
+              <span className="inx-dashboard-kpi-icon"><CopperIcon Icon={Users} size={21} /></span>
+              <span className="inx-dashboard-kpi-copy"><small>إجمالي العملاء</small><strong>{loading ? '…' : data.clients}</strong></span>
+            </Link>
+          )}
+          {showPolicyMetric && (
+            <Link to="/policies" className="inx-dashboard-kpi">
+              <span className="inx-dashboard-kpi-icon"><CopperIcon Icon={FileText} size={21} /></span>
+              <span className="inx-dashboard-kpi-copy"><small>الوثائق السارية</small><strong>{loading ? '…' : data.activePolicies}</strong></span>
+            </Link>
+          )}
+          {showClaimsMetric && (
+            <Link to="/claims" className="inx-dashboard-kpi">
+              <span className="inx-dashboard-kpi-icon"><CopperIcon Icon={ShieldAlert} size={21} /></span>
+              <span className="inx-dashboard-kpi-copy"><small>المطالبات المفتوحة</small><strong>{loading ? '…' : data.openClaims}</strong></span>
+            </Link>
+          )}
+          {showRenewalMetric && (
+            <Link to="/renewals" className="inx-dashboard-kpi">
+              <span className="inx-dashboard-kpi-icon"><CopperIcon Icon={CalendarDays} size={21} /></span>
+              <span className="inx-dashboard-kpi-copy"><small>التجديدات القادمة</small><strong>{loading ? '…' : data.renewals.length}</strong></span>
+            </Link>
+          )}
+        </section>
+
         {/* ONBOARDING CHECKLIST */}
         {data.clients !== null && data.activePolicies !== null && ((settings.features.clients && planFeatures.clients) || (settings.features.policies && planFeatures.policies)) && (
           <OnboardingChecklist
