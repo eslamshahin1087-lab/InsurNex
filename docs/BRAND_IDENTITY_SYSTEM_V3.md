@@ -30,6 +30,14 @@ The global refresh is layered at the end of `src/theme/visual-identity-quality.c
 
 The desktop shell correction is intentional: the prior shared mobile-shell rule forced `display: flex !important` and constrained wide screens to a phone-width frame. At 1024px and above, V3 changes the shell to a two-column RTL grid with a 264px navigation rail.
 
+## Functional icon language
+
+- The supplied InsurNex logo remains the brand mark; app functions use crisp Lucide line icons with the shared InsurNex copper treatment.
+- Icons describe the action or destination: operations use a workflow icon, alerts use a bell, file analysis uses a document-search icon, and platform actions use keys or payment cards.
+- A route keeps the same icon across primary navigation, the More page, subscription navigation, and dashboard shortcuts where it appears.
+- Icon changes are presentational. Existing route targets, feature switches, and role checks remain the source of behavior.
+- Dashboard and administration shortcuts use vector icons rather than emoji so they remain consistent across devices and operating systems.
+
 ## Validation
 
 Run:
