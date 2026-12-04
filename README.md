@@ -8,6 +8,10 @@ Smarter Insurance Brokerage platform. Clean-rebuild foundation for React + TypeS
 3. For local development, create `.env.local` with the Firebase Web App config for the intended project.
 4. Run `npm run dev`.
 
+## Firebase Hosting preview
+
+- [Firebase Preview Setup](docs/FIREBASE_PREVIEW_SETUP.md) — preview-only GitHub Actions deployment, required GitHub settings, and backend/sign-in boundaries.
+
 ## Production Hosting configuration
 1. Copy `.env.example` to `.env.production.local`.
 2. Replace the Firebase placeholders with the exact Web App config from Firebase Console > Project settings > Your apps > Web app > Config. The production project ID must be `insurnex-8a9df`.
