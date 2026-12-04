@@ -20,7 +20,7 @@ Vite embeds `VITE_*` values into the client bundle during build. They must be th
 ## Quality checks
 - `npm run test:access` — admin/user access boundary smoke checks.
 - `npm run test:plans` — subscription plan feature entitlement smoke checks.
-- `npm run test:pwa` — PWA shell and privacy checks; launcher icons await replacement branding.
+- `npm run test:pwa` — PWA shell, supplied-brand icons and privacy checks.
 - `npm run test:storage-gateway` — document-storage authorization policy regression tests.
 - `npm run test:storage-inventory` — legacy storage inventory policy regression tests.
 - `npm run test:legacy-client-backfill-plan` — deterministic read-only backfill planner tests.

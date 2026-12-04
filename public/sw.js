@@ -1,8 +1,13 @@
-const CACHE_NAME = 'insurnex-static-v4';
+const CACHE_NAME = 'insurnex-static-v5';
 const OFFLINE_URL = '/offline.html';
 const STATIC_ASSETS = new Set([
   '/offline.html',
   '/manifest.webmanifest',
+  '/favicon.png',
+  '/pwa-icon-192.png',
+  '/pwa-icon-512.png',
+  '/branding/insurnex-logo.png',
+  '/branding/insurnex-shield-mark.png',
 ]);
 
 self.addEventListener('install', (event) => {

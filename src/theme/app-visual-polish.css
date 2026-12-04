@@ -2,23 +2,23 @@
 
 :root {
   --inx-font-family: 'Alexandria', 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
-  --inx-brand-navy: #14275e;
-  --inx-brand-blue: #2a7be4;
-  --inx-brand-accent: #3d8ef5;
+  --inx-brand-navy: #071b3d;
+  --inx-brand-blue: #147eea;
+  --inx-brand-accent: #13c9ec;
   --inx-brand-gold: var(--inx-brand-blue);
-  --inx-brand-gold-soft: #eaf3ff;
-  --inx-brand-gold-ink: #174b95;
-  --inx-hero-surface: linear-gradient(125deg, #14275e 0%, #1b58c9 58%, #2a7be4 100%);
+  --inx-brand-gold-soft: #e7f6fb;
+  --inx-brand-gold-ink: #075f82;
+  --inx-hero-surface: linear-gradient(125deg, #071b3d 0%, #104a94 58%, #147eea 100%);
   --inx-focus-ring: 0 0 0 3px color-mix(in srgb, var(--inx-brand-blue) 24%, transparent);
 }
 
 :root[data-theme='dark'] {
   --inx-brand-navy: #f0f6ff;
-  --inx-brand-blue: #78adff;
-  --inx-brand-accent: #62c7f4;
+  --inx-brand-blue: #79b5ff;
+  --inx-brand-accent: #5edcf4;
   --inx-brand-gold: var(--inx-brand-blue);
-  --inx-brand-gold-soft: #142c4b;
-  --inx-brand-gold-ink: #c8e2ff;
+  --inx-brand-gold-soft: #12314e;
+  --inx-brand-gold-ink: #bfeaff;
   --inx-hero-surface: linear-gradient(125deg, #06162c 0%, #0b2545 58%, #123c64 100%);
   --inx-focus-ring: 0 0 0 3px color-mix(in srgb, var(--inx-brand-blue) 34%, transparent);
 }
@@ -520,4 +520,22 @@ textarea {
   #root .mobile-shell svg.lucide {
     transition: none !important;
   }
+}
+
+
+/* InsurNex shield identity */
+#root .inx-logo-lockup { gap: 8px; direction: ltr; color: var(--inx-brand-navy); }
+#root .inx-logo-lockup[data-logo-variant='lockup'] { min-height: 42px; max-width: 100%; }
+#root .inx-logo-lockup > .inx-logo-image { width: 38px !important; min-width: 38px; max-width: 38px !important; height: 42px !important; object-fit: contain; }
+#root .inx-logo-wordmark-text { display: inline-block; color: var(--inx-brand-navy); font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important; font-size: clamp(18px, 1.35vw, 21px); font-weight: 800; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+#root .inx-logo-lockup[data-logo-variant='mark'] { width: 44px !important; height: 48px; }
+#root .inx-logo-lockup[data-logo-variant='mark'] > .inx-logo-mark-image { width: 100%; height: 100%; }
+#root .inx-logo-lockup[data-logo-variant='full'], #root .inx-logo-lockup[data-logo-variant='stacked'] { display: flex; width: min(280px, 82vw) !important; margin: 0 auto 28px; }
+#root .inx-logo-lockup[data-logo-variant='full'] > .inx-logo-image, #root .inx-logo-lockup[data-logo-variant='stacked'] > .inx-logo-image { width: 100% !important; max-width: 100% !important; height: auto !important; }
+#root .admin-sidebar-brand .inx-logo-lockup[data-logo-variant='mark'] { width: 42px !important; height: 46px; }
+#root .landing-brand .inx-logo-lockup[data-logo-variant='lockup'] > .inx-logo-image { width: 36px !important; min-width: 36px; max-width: 36px !important; height: 40px !important; }
+@media (max-width: 380px) {
+  #root .inx-logo-lockup[data-logo-variant='lockup'] { gap: 6px; }
+  #root .inx-logo-lockup[data-logo-variant='lockup'] > .inx-logo-image { width: 34px !important; min-width: 34px; max-width: 34px !important; height: 38px !important; }
+  #root .inx-logo-wordmark-text { font-size: 17px; }
 }

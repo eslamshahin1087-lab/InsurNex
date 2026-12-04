@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -245,10 +245,12 @@ assert.match(refreshedStyles, /position:\s*sticky !important/, 'desktop navigati
 assert.match(refreshedStyles, /@media \(max-width: 1023px\)/, 'mobile and tablet navigation must retain a responsive bottom bar');
 assert.match(refreshedStyles, /prefers-reduced-motion:\s*reduce/, 'motion preferences must be respected');
 
-assert.match(logo, /InsurNex/,
-  'the app keeps a readable text name while replacement logo art is pending');
-assert.doesNotMatch(logo, /\/branding\/|<img/,
-  'the app logo component must not request deleted artwork');
-assert.equal(manifest.icons?.length ?? 0, 0,
-  'PWA launcher icons remain omitted until replacement branding is supplied');
-console.log('Responsive layout and temporary text-only branding checks are defined.');
+assert.match(logo, /insurnex-shield-mark\.png/, 'the logo component must use the approved shield mark');
+assert.match(logo, /insurnex-logo\.png/, 'the full supplied logo must remain available');
+assert.match(logo, /inx-logo-wordmark-text/, 'the compact lockup must include a readable wordmark');
+assert.match(appPolish, /--inx-brand-navy: #071b3d/, 'the app palette must use the deep navy identity color');
+assert.match(appPolish, /--inx-brand-accent: #13c9ec/, 'the app palette must use the cyan identity accent');
+assert.equal(existsSync(resolve(root, 'public/branding/insurnex-logo.png')), true, 'the full logo asset must exist');
+assert.equal(existsSync(resolve(root, 'public/branding/insurnex-shield-mark.png')), true, 'the shield mark asset must exist');
+assert.equal(manifest.icons?.length, 2, 'PWA manifest must expose both launcher icons');
+console.log('Responsive layout and InsurNex visual identity checks are defined.');
