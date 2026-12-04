@@ -43,12 +43,7 @@ const claimWorkflowService = read('src/features/claims/claim-workflow.service.ts
 const main = read('src/main.tsx');
 const app = read('src/App.tsx');
 const logo = read('src/components/Logo.tsx');
-const logoArtwork = read('public/branding/insurnex-logo.svg');
-const logoDarkArtwork = read('public/branding/insurnex-logo-dark.svg');
-const compactLogoArtwork = read('public/branding/insurnex-logo-compact.svg');
-const markArtwork = read('public/branding/insurnex-mark.svg');
 const appPolish = read('src/theme/app-visual-polish.css');
-const adminPage = read('src/pages/AdminPage.tsx');
 const manifest = JSON.parse(read('public/manifest.webmanifest'));
 assert.ok(layout.includes('useState(() => resolveViewMode(location.search, null))'), 'the URL sets the initial presentation and defaults to phone');
 assert.match(layout, /useLayoutEffect\(\(\) => \{[\s\S]*?buildViewModeHref\(location\.pathname, location\.search, location\.hash, 'desktop'\)/,
@@ -57,7 +52,6 @@ assert.doesNotMatch(layout, /view-mode-links|view-mode-link|selectViewMode/,
   'presentation remains URL-controlled without an in-app mode switch');
 assert.ok(layout.includes("const isDashboardPage = location.pathname === '/';"), 'dashboard chrome has one greeting and one action row');
 assert.ok(layout.includes('{!isDashboardPage && ('), 'shared greeting and theme/notification actions are hidden on dashboard');
-const { statSync } = await import('node:fs');
 
 assert.match(layout, /INTERNAL_DISPLAY_NAMES/, 'internal route/role slugs must not be used as a personal greeting');
 assert.match(layout, /return 'بك'/, 'invalid display names must fall back to a natural Arabic greeting');
@@ -251,37 +245,10 @@ assert.match(refreshedStyles, /position:\s*sticky !important/, 'desktop navigati
 assert.match(refreshedStyles, /@media \(max-width: 1023px\)/, 'mobile and tablet navigation must retain a responsive bottom bar');
 assert.match(refreshedStyles, /prefers-reduced-motion:\s*reduce/, 'motion preferences must be respected');
 
-assert.match(logo, /insurnex-logo-compact\.svg/,
-  'the app header must use the supplied InsurNex wordmark artwork');
-assert.match(logo, /insurnex-logo-dark\.svg/,
-  'the logo must remain legible on dark surfaces');
-assert.match(logo, /insurnex-mark\.svg/,
-  'mark-only surfaces must use the supplied digital shield');
-assert.match(logoArtwork, /#14275E[\s\S]*#2A7BE4/,
-  'the supplied logo name must use its navy and bright-blue wordmark colors');
-assert.match(compactLogoArtwork, /#3D8EF5[\s\S]*#1B58C9/,
-  'the compact lockup must retain the shield gradient from the attached artwork');
-assert.match(logoDarkArtwork, /#F2F7FD/,
-  'the dark-theme logo must use a readable light wordmark');
-assert.doesNotMatch(logoArtwork + markArtwork, /#(?:d6a447|c99a44|e0b96f)/i,
-  'active InsurNex logo assets must not contain the retired gold palette');
-assert.doesNotMatch(adminPage, /branding\/logo-light\.png/,
-  'the admin dashboard must also use the new InsurNex mark');
-assert.equal(manifest.icons.length, 2, 'PWA manifest must expose both required icon sizes');
-for (const [size, assetPath, pixels] of [
-  ['192x192', '/pwa-icon-192.png', 192],
-  ['512x512', '/pwa-icon-512.png', 512],
-]) {
-  const icon = manifest.icons.find((candidate) => candidate.sizes === size);
-  assert.ok(icon, `PWA manifest must include ${size}`);
-  assert.equal(icon.src, assetPath,
-    `PWA install icon must use the dedicated branded ${size} app icon`);
-  assert.equal(icon.type, 'image/png', `PWA ${size} icon must be PNG`);
-  const iconFile = resolve(root, 'public', assetPath.slice(1));
-  assert.ok(statSync(iconFile).size > 1_000, `PWA ${size} icon asset must exist and be non-empty`);
-  const png = readFileSync(iconFile);
-  assert.equal(png.toString('hex', 0, 8), '89504e470d0a1a0a', `PWA ${size} icon must be a valid PNG`);
-  assert.equal(png.readUInt32BE(16), pixels, `PWA icon width must be ${pixels}px`);
-  assert.equal(png.readUInt32BE(20), pixels, `PWA icon height must be ${pixels}px`);
-}
-console.log('Visual identity, InsurNex wordmark, PWA branding and responsive layout regression checks passed.');
+assert.match(logo, /InsurNex/,
+  'the app keeps a readable text name while replacement logo art is pending');
+assert.doesNotMatch(logo, /\/branding\/|<img/,
+  'the app logo component must not request deleted artwork');
+assert.equal(manifest.icons?.length ?? 0, 0,
+  'PWA launcher icons remain omitted until replacement branding is supplied');
+console.log('Responsive layout and temporary text-only branding checks are defined.');

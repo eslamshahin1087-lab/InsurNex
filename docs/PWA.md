@@ -2,17 +2,15 @@
 
 ## Scope
 
-InsurNex remains the existing React + Vite application. This PWA foundation adds install metadata and a privacy-safe service worker without replacing routes, authentication, Firestore rules, or Supabase storage.
+InsurNex remains the existing React + Vite application. The PWA foundation uses install metadata and a privacy-safe service worker without replacing routes, authentication, Firestore rules, or Supabase storage.
 
-## Installability
+## Branding and installability
 
-- `public/manifest.webmanifest` defines the Arabic RTL app name, standalone display, root scope, theme, shortcuts, and icons.
-- `public/sw.js` is registered in production builds only.
-- Firebase Hosting serves the static Vite output from `dist`; the existing SPA rewrite remains in place.
+The previous logo, favicon, social-preview art, and launcher-icon files have been removed while replacement branding is prepared. The manifest intentionally has no launcher icons, and the HTML no longer points to those files. Browser installation and home-screen icon behavior are therefore paused and must be rechecked after the new logo and derived icon sizes are added.
 
 ## Offline and privacy behavior
 
-The service worker caches only the static manifest, public icons, favicon, offline notice, and Vite assets under `/assets/`. It does not cache navigation responses, authenticated HTML, Firebase/Supabase responses, client records, insurance policies, claims, medical reports, or uploaded documents. If navigation fails offline, the app shows a static notice explaining that a connection is required to access private data.
+The service worker caches only the manifest, offline notice, and versioned Vite assets under `/assets/`. It does not cache navigation responses, authenticated HTML, Firebase/Supabase responses, client records, insurance policies, claims, medical reports, or uploaded documents. The static cache version is incremented so previously cached brand files are discarded. If navigation fails offline, the app shows a static notice explaining that a connection is required to access private data.
 
 This is not an offline-first data mode. Authenticated operations still require connectivity and server-side authorization.
 
@@ -26,11 +24,12 @@ npm run lint
 npm run build
 ```
 
-After deploying to HTTPS, verify on a mobile browser:
-1. The manifest loads without errors and both icon files return HTTP 200.
-2. The browser offers **Install app** / **Add to Home Screen**.
-3. The installed app opens in standalone display.
-4. Login, protected routes, admin routes, and direct refresh on nested routes still work.
-5. When offline, navigation shows the offline notice and no private records are exposed from cache.
+After replacement branding is supplied and integrated, verify on HTTPS:
+1. The manifest references valid 192×192 and 512×512 launcher icons.
+2. Browser tab and Apple home-screen icons load successfully.
+3. Social previews use the approved replacement art.
+4. The browser offers **Install app** / **Add to Home Screen**, and the app opens in standalone display.
+5. Login, protected routes, admin routes, and direct refresh on nested routes still work.
+6. When offline, navigation shows the offline notice and no private records are exposed from cache.
 
 Do not treat a successful build as proof of a production deployment or a complete mobile acceptance test.
