@@ -1,0 +1,101 @@
+name: Firebase Hosting Preview
+
+on:
+  push:
+    branches:
+      - maintenance/unused-assets-2026-12-04
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: insurnex-firebase-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check preview deployment configuration
+        id: config
+        shell: bash
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_INSURNEX_8A9DF }}
+          FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          FIREBASE_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          missing=()
+          [[ -n "$FIREBASE_SERVICE_ACCOUNT" ]] || missing+=("GitHub Actions secret FIREBASE_SERVICE_ACCOUNT_INSURNEX_8A9DF")
+          [[ -n "$FIREBASE_API_KEY" ]] || missing+=("repository variable VITE_FIREBASE_API_KEY")
+          [[ -n "$FIREBASE_STORAGE_BUCKET" ]] || missing+=("repository variable VITE_FIREBASE_STORAGE_BUCKET")
+          [[ -n "$FIREBASE_SENDER_ID" ]] || missing+=("repository variable VITE_FIREBASE_MESSAGING_SENDER_ID")
+          [[ -n "$FIREBASE_APP_ID" ]] || missing+=("repository variable VITE_FIREBASE_APP_ID")
+          [[ -n "$SUPABASE_URL" ]] || missing+=("repository variable VITE_SUPABASE_URL")
+          [[ -n "$SUPABASE_PUBLISHABLE_KEY" ]] || missing+=("repository variable VITE_SUPABASE_PUBLISHABLE_KEY")
+
+          if (( ${#missing[@]} > 0 )); then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Preview not deployed. Configure the required GitHub Actions secret and repository variables in docs/FIREBASE_PREVIEW_SETUP.md."
+            printf 'Missing: %s\n' "${missing[@]}"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out source
+        if: steps.config.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        if: steps.config.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.config.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Build preview
+        if: steps.config.outputs.ready == 'true'
+        run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: insurnex-8a9df.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: insurnex-8a9df
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_USE_FIREBASE_EMULATORS: "false"
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_DOCUMENT_STORAGE_PROVIDER: supabase
+          VITE_SUPABASE_DOCUMENT_BUCKET: insurnex-documents
+
+      - name: Deploy to the temporary Firebase preview channel
+        id: deploy
+        if: steps.config.outputs.ready == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_INSURNEX_8A9DF }}
+          projectId: insurnex-8a9df
+          channelId: insurnex-identity-preview
+          expires: 7d
+
+      - name: Publish preview URL in the workflow summary
+        if: steps.config.outputs.ready == 'true'
+        env:
+          PREVIEW_URLS: ${{ steps.deploy.outputs.urls }}
+        run: |
+          {
+            echo "## InsurNex Firebase preview"
+            echo
+            echo "$PREVIEW_URLS"
+            echo
+            echo "This temporary channel expires after 7 days."
+          } >> "$GITHUB_STEP_SUMMARY"
