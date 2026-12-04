@@ -1,6 +1,5 @@
 import {
   BarChart3,
-  BriefcaseBusiness,
   Building2,
   ChevronLeft,
   Bell,
