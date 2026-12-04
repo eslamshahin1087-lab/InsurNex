@@ -76,8 +76,8 @@ assert.match(styles, /width: 124px !important/, 'desktop brand lockup must be le
 assert.match(styles, /box-shadow: none !important/, 'logo itself must not receive a decorative frame shadow');
 assert.ok(main.indexOf('visual-identity-quality.css') > main.indexOf('insurnex-design-system.css'), 'identity refinements must load after shared design-system overrides');
 assert.ok(main.indexOf('showcase-identity.css') > main.indexOf('visual-identity-quality.css'), 'showcase identity overrides must apply after existing feature styles');
-assert.match(showcaseStyles, /--inx-brand-blue: #2a7be4/);
-assert.match(showcaseStyles, /view-mode-desktop > \.app-tabbar[\s\S]*background: linear-gradient\(180deg, #14275e/);
+assert.match(showcaseStyles, /--inx-brand-blue: #147eea/);
+assert.match(showcaseStyles, /view-mode-desktop > \.app-tabbar[\s\S]*background: linear-gradient\(180deg, #071b3d/);
 assert.match(showcaseStyles, /--inx-brand-gold: var\(--inx-brand-blue\)/, 'legacy gold accent hooks resolve to the new blue palette');
 const dashboardHeroStart = showcaseStyles.indexOf('#root .mobile-shell .inx-hero-panel {');
 const dashboardHeroEnd = showcaseStyles.indexOf('}', dashboardHeroStart);
@@ -88,7 +88,7 @@ assert.match(dashboardHeroTheme, /color: #f4faff !important/,
   'dashboard performance panel text must retain contrast on the brand surface');
 assert.match(appPolish, /--inx-font-family: 'Alexandria', 'Inter'/,
   'the application uses one Latin and Arabic type stack');
-assert.match(appPolish, /:root\[data-theme='dark'\][\s\S]*--inx-brand-blue: #78adff/,
+assert.match(appPolish, /:root\[data-theme='dark'\][\s\S]*--inx-brand-blue: #79b5ff/,
   'dark mode uses its own high-contrast blue accent');
 assert.match(appPolish, /:root\[data-theme='dark'\][\s\S]*--inx-hero-surface: linear-gradient\(125deg, #06162c/,
   'dark mode defines a separate deep-blue performance panel');
@@ -235,8 +235,8 @@ const refreshSectionStart = styles.indexOf('INSURNEX BRAND REFRESH V3');
 assert.ok(refreshSectionStart >= 0, 'the premium brand refresh section must be present');
 const refreshedStyles = styles.slice(refreshSectionStart);
 assert.ok(refreshedStyles.length > 0, 'the premium brand refresh layer must be present');
-assert.match(refreshedStyles, /--inx-brand-navy:\s*#14275e/i, 'brand navy token must match the InsurNex logo');
-assert.match(refreshedStyles, /--inx-brand-blue:\s*#2a7be4/i, 'brand blue token must match the InsurNex logo');
+assert.match(refreshedStyles, /--inx-brand-navy:\s*#071b3d/i, 'brand navy token must match the supplied InsurNex shield');
+assert.match(refreshedStyles, /--inx-brand-blue:\s*#147eea/i, 'brand blue token must match the supplied InsurNex shield');
 assert.match(refreshedStyles, /--inx-brand-gold:\s*var\(--inx-brand-blue\)/i, 'legacy gold hooks must resolve to brand blue');
 assert.match(refreshedStyles, /:root\[data-theme="dark"\]/, 'the refreshed palette must define dark-mode tokens');
 assert.match(refreshedStyles, /grid-template-columns:\s*264px minmax\(0, 1fr\)/, 'desktop must use a dedicated RTL navigation rail and flexible workspace');

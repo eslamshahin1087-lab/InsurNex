@@ -1,16 +1,16 @@
 :root {
   --inx-font-family: 'IBM Plex Sans Arabic', Inter, 'Segoe UI', Tahoma, Arial, sans-serif;
-  --inx-brand-navy: #14275e;
-  --inx-brand-blue: #2a7be4;
-  --inx-brand-accent: #3d8ef5;
+  --inx-brand-navy: #071b3d;
+  --inx-brand-blue: #147eea;
+  --inx-brand-accent: #13c9ec;
   /* Compatibility aliases for earlier components that used gold token names. */
   --inx-brand-gold: var(--inx-brand-blue);
-  --inx-brand-gold-soft: #eaf3ff;
+  --inx-brand-gold-soft: #e7f6fb;
   --inx-brand-gold-ink: #124b9a;
 
-  --inx-navy: #14275e;
-  --inx-blue: #2a7be4;
-  --inx-cyan: #3d8ef5;
+  --inx-navy: #071b3d;
+  --inx-blue: #147eea;
+  --inx-cyan: #13c9ec;
   --inx-bg: #f2f7fd;
   --inx-surface: #ffffff;
   --inx-surface-2: #f7faff;
@@ -18,18 +18,18 @@
   --inx-border: #dce8f6;
   --inx-muted: #6b7f9b;
   --inx-app-muted: #5d7391;
-  --inx-text: #14275e;
+  --inx-text: #071b3d;
   --inx-text-soft: #526b8f;
-  --inx-info: #2a7be4;
-  --inx-info-bg: #eaf3ff;
+  --inx-info: #147eea;
+  --inx-info-bg: #e7f6fb;
   --inx-cyan-bg: #e9f8ff;
   --inx-navy-bg: #e9f0fd;
   --inx-neutral-bg: #f0f4fa;
   --inx-neutral-text: #536781;
-  --inx-gradient: linear-gradient(125deg, #14275e 0%, #2a7be4 72%, #3d8ef5 100%);
+  --inx-gradient: linear-gradient(125deg, #071b3d 0%, #147eea 72%, #13c9ec 100%);
   --inx-gradient-soft: linear-gradient(145deg, #fafdff 0%, #edf5ff 100%);
-  --inx-3d-blue: linear-gradient(145deg, #e8f2ff 0%, #a7caff 52%, #2a7be4 100%);
-  --inx-3d-cyan: linear-gradient(145deg, #e9f8ff 0%, #b8dcff 52%, #3d8ef5 100%);
+  --inx-3d-blue: linear-gradient(145deg, #e8f2ff 0%, #a7caff 52%, #147eea 100%);
+  --inx-3d-cyan: linear-gradient(145deg, #e9f8ff 0%, #b8dcff 52%, #13c9ec 100%);
   --inx-3d-warning: linear-gradient(145deg, #fff8e9 0%, #ffd985 52%, #e9a827 100%);
   --inx-shadow-sm: 0 2px 8px rgba(13, 53, 112, .045);
   --inx-shadow: 0 8px 24px rgba(13, 53, 112, .065);
@@ -326,7 +326,7 @@ body {
 }
 
 #root .mobile-shell.view-mode-desktop > .app-tabbar.s8-tabbar.inx-tabbar-primary {
-  background: linear-gradient(180deg, #14275e 0%, #1b58c9 100%) !important;
+  background: linear-gradient(180deg, #071b3d 0%, #1b58c9 100%) !important;
   border-inline-end: 1px solid #123d77 !important;
   box-shadow: 6px 0 28px rgba(4, 22, 52, .12) !important;
 }
