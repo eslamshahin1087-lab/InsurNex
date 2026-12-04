@@ -19,11 +19,12 @@ import {
   UserPlus,
   Users,
   Wallet,
+  Workflow,
   MoreHorizontal,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../features/auth/auth-context';
+import { canAccessOperations, useAuth } from '../features/auth/auth-context';
 import {
   loadDashboard,
   type DashboardData,
@@ -87,6 +88,7 @@ const shortcuts: { to: string; label: string; Icon: LucideIcon; tone: string; fe
   { to: '/renewals', label: 'التجديدات', Icon: RefreshCcw, tone: 'tone-warning', feature: 'renewals' },
   { to: '/tasks', label: 'المهام', Icon: ListTodo, tone: '', feature: 'tasks' },
   { to: '/insurers', label: 'الشركات', Icon: Building2, tone: 'tone-cyan', feature: 'insurers' },
+  { to: '/operations', label: 'العمليات', Icon: Workflow, tone: 'tone-cyan', feature: 'operations' },
   { to: '/finance', label: 'المالية', Icon: Wallet, tone: 'tone-success', feature: 'finance' },
   { to: '/more', label: 'المزيد', Icon: MoreHorizontal, tone: 'tone-purple', feature: null },
 ];
@@ -101,6 +103,7 @@ export default function DashboardPage() {
     if (item.feature === 'clients') return roleAccess.clients;
     if (item.feature === 'policies' || item.feature === 'renewals') return roleAccess.policies;
     if (item.feature === 'claims') return roleAccess.claims;
+    if (item.feature === 'operations') return canAccessOperations(profile?.role);
     return true;
   });
   const { resolvedTheme, toggleTheme } = useTheme();
