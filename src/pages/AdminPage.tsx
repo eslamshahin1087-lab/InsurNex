@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Activity,
   ArrowLeft,
   Building2,
+  CircleX,
+  Clock3,
+  CreditCard,
   KeyRound,
   LayoutDashboard,
   LogOut,
@@ -20,6 +22,7 @@ import {
 } from '../features/subscription/subscription.service';
 import type { OrganizationSubscription } from '../features/subscription/subscription.types';
 import Logo from '../components/Logo';
+import CopperIcon from '../components/CopperIcon';
 
 export default function AdminPage() {
   const { user } = useAuth();
@@ -140,7 +143,7 @@ export default function AdminPage() {
           <article className="inx-kpi">
             <div className="inx-kpi-head">
               <span className="inx-3d-icon sm tone-cyan">
-                <Building2 size={18} />
+                <CopperIcon Icon={Building2} size={18} />
               </span>
             </div>
             <div className="inx-kpi-value">{subscriptions.length}</div>
@@ -149,7 +152,7 @@ export default function AdminPage() {
           <article className="inx-kpi">
             <div className="inx-kpi-head">
               <span className="inx-3d-icon sm tone-success">
-                <TrendingUp size={18} />
+                <CopperIcon Icon={TrendingUp} size={18} />
               </span>
             </div>
             <div className="inx-kpi-value">{active}</div>
@@ -158,7 +161,7 @@ export default function AdminPage() {
           <article className="inx-kpi">
             <div className="inx-kpi-head">
               <span className="inx-3d-icon sm tone-warning">
-                <Activity size={18} />
+                <CopperIcon Icon={Clock3} size={18} />
               </span>
             </div>
             <div className="inx-kpi-value">{trial}</div>
@@ -167,7 +170,7 @@ export default function AdminPage() {
           <article className="inx-kpi">
             <div className="inx-kpi-head">
               <span className="inx-3d-icon sm tone-danger">
-                <Activity size={18} />
+                <CopperIcon Icon={CircleX} size={18} />
               </span>
             </div>
             <div className="inx-kpi-value">{expired}</div>
@@ -180,7 +183,7 @@ export default function AdminPage() {
           <article className="inx-kpi">
             <div className="inx-kpi-head">
               <span className="inx-3d-icon sm tone-primary">
-                <KeyRound size={18} />
+                <CopperIcon Icon={KeyRound} size={18} />
               </span>
             </div>
             <div className="inx-kpi-value">{unusedCodes}</div>
@@ -189,7 +192,7 @@ export default function AdminPage() {
           <article className="inx-kpi">
             <div className="inx-kpi-head">
               <span className="inx-3d-icon sm tone-success">
-                <KeyRound size={18} />
+                <CopperIcon Icon={KeyRound} size={18} />
               </span>
             </div>
             <div className="inx-kpi-value">{usedCodes}</div>
@@ -209,23 +212,23 @@ export default function AdminPage() {
           }}
         >
           <Link to="/admin/codes" className="inx-shortcut-card">
-            <span className="inx-3d-icon tone-purple">🔑</span>
+            <span className="inx-3d-icon tone-purple"><CopperIcon Icon={KeyRound} size={20} /></span>
             <span className="label">إدارة الأكواد</span>
             <span className="sub">إنشاء وإلغاء</span>
           </Link>
           <Link to="/admin/subscriptions" className="inx-shortcut-card">
-            <span className="inx-3d-icon tone-cyan">📊</span>
+            <span className="inx-3d-icon tone-cyan"><CopperIcon Icon={CreditCard} size={20} /></span>
             <span className="label">الاشتراكات</span>
             <span className="sub">عرض وإدارة</span>
           </Link>
           <Link to="/admin-panel/ads" className="inx-shortcut-card">
-            <span className="inx-3d-icon tone-warning"><Megaphone size={20} /></span>
+            <span className="inx-3d-icon tone-warning"><CopperIcon Icon={Megaphone} size={20} /></span>
             <span className="label">الإعلانات</span>
             <span className="sub">عرض وإدارة الإعلانات</span>
           </Link>
           <div className="inx-shortcut-card" style={{ opacity: 0.6 }}>
             <span className="inx-3d-icon tone-success">
-              <Users size={20} />
+              <CopperIcon Icon={Users} size={20} />
             </span>
             <span className="label">المستخدمون</span>
             <span className="sub">قريباً</span>
