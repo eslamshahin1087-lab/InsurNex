@@ -3,15 +3,16 @@ import {
   BriefcaseBusiness,
   Building2,
   ChevronLeft,
+  Bell,
   ClipboardCheck,
   CreditCard,
   FileStack,
   ListTodo,
-  Palette,
+  FileSearch,
   Settings,
-  Settings2,
+  Workflow,
   Sparkles,
-  TrendingUp,
+  Target,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ import { Link } from 'react-router-dom';
 import { useAuth, canAccessAnalytics, canAccessClient360, canAccessFinance } from '../features/auth/auth-context';
 import { usePlatformSettings } from '../features/admin/PlatformSettingsProvider';
 import { usePlanFeatures } from '../features/subscription/PlanFeaturesProvider';
+import CopperIcon from '../components/CopperIcon';
 
 const sections = [
   {
@@ -42,7 +44,7 @@ const sections = [
         to: '/notifications',
         label: 'الإشعارات',
         desc: 'مركز التنبيهات الموحد',
-        icon: Palette,
+        icon: Bell,
         tone: 'tone-warning',
       },
     ],
@@ -54,7 +56,7 @@ const sections = [
         to: '/operations',
         label: 'العمليات',
         desc: 'مركز العمليات وإدارة الدورة التشغيلية',
-        icon: Settings2,
+        icon: Workflow,
         tone: '',
       },
       {
@@ -87,7 +89,7 @@ const sections = [
         to: '/leads',
         label: 'المبيعات',
         desc: 'الفرص والعملاء المحتملون',
-        icon: BriefcaseBusiness,
+        icon: Target,
         tone: 'tone-purple',
       },
       {
@@ -134,7 +136,7 @@ const sections = [
         to: '/ai/file-analysis',
         label: 'تحليل الملفات',
         desc: 'تحليل ذكي للمستندات',
-        icon: TrendingUp,
+        icon: FileSearch,
         tone: 'tone-cyan',
       },
     ],
@@ -176,7 +178,7 @@ export default function MorePage() {
                 <li key={to}>
                   <Link to={to} className="inx-list-item">
                     <span className={`inx-icon-circle ${tone}`}>
-                      <Icon size={18} />
+                      <CopperIcon Icon={Icon} size={18} />
                     </span>
                     <div className="inx-list-copy">
                       <b>{label}</b>
@@ -198,7 +200,7 @@ export default function MorePage() {
             className="inx-icon-circle inx-icon-circle-lg tone-primary"
             style={{ margin: '0 auto 10px' }}
           >
-            <Sparkles size={20} />
+            <CopperIcon Icon={Sparkles} size={20} />
           </span>
           <b style={{ display: 'block', fontSize: 14, marginBottom: 4 }}>
             InsurNex AI Copilot
