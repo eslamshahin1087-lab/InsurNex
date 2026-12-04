@@ -13,7 +13,7 @@ import {
   MessageCircle,
   MoreHorizontal,
   RefreshCw,
-  Settings2,
+  Workflow,
   ShieldCheck,
   Sparkles,
   Users,
@@ -27,6 +27,7 @@ import { listPlans } from '../features/admin/plans.service';
 import type { PricingPlanDoc } from '../features/admin/plans.types';
 import { computePricing, formatEGP } from '../features/admin/pricing.config';
 import Logo from '../components/Logo';
+import CopperIcon from '../components/CopperIcon';
 import '../theme/admin-pricing.css';
 
 const INSTAPAY = 'islamib2810@instapay';
@@ -39,7 +40,7 @@ const navigation = [
   ['/', 'الرئيسية', Home],
   ['/clients', 'CRM', Users],
   ['/policies', 'الوثائق', ShieldCheck],
-  ['/operations', 'العمليات', Settings2],
+  ['/operations', 'العمليات', Workflow],
   ['/copilot', 'الذكاء', Sparkles],
 ] as const;
 
@@ -627,12 +628,12 @@ export default function SubscriptionPage() {
             end={to === '/'}
             className={to === '/copilot' ? 'nav-copilot' : undefined}
           >
-            <Icon size={21} />
+            <CopperIcon Icon={Icon} size={21} />
             <span>{label}</span>
           </NavLink>
         ))}
         <NavLink to="/more">
-          <MoreHorizontal size={22} />
+          <CopperIcon Icon={MoreHorizontal} size={22} />
           <span>المزيد</span>
         </NavLink>
       </nav>
