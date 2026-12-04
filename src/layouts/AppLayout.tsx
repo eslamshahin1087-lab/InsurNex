@@ -5,7 +5,7 @@ import {
   LogOut,
   Moon,
   MoreHorizontal,
-  Settings2,
+  Workflow,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -30,7 +30,7 @@ const navigation: { to: string; label: string; Icon: LucideIcon; feature?: Platf
   { to: '/', label: 'الرئيسية', Icon: Home },
   { to: '/clients', label: 'CRM', Icon: Users, feature: 'clients' },
   { to: '/policies', label: 'الوثائق', Icon: ShieldCheck, feature: 'policies' },
-  { to: '/operations', label: 'العمليات', Icon: Settings2, feature: 'operations' },
+  { to: '/operations', label: 'العمليات', Icon: Workflow, feature: 'operations' },
   { to: '/copilot', label: 'الذكاء', Icon: Sparkles, feature: 'copilot' },
 ];
 
