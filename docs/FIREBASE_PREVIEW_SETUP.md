@@ -30,7 +30,7 @@ Firebase Auth domain and project ID are pinned in the workflow to `insurnex-8a9d
 
 ## Run the preview
 
-After the secret and variables are saved, push a commit to `maintenance/unused-assets-2026-12-04`, or run **Actions > Firebase Hosting Preview > Run workflow** for that branch. The workflow builds the app, deploys Hosting only, and writes the preview URL in the run summary. If setup is incomplete, it skips deployment and lists the missing setting names.
+After saving the secret and variables, push the next commit to `maintenance/unused-assets-2026-12-04`. Saving GitHub settings alone does not start a workflow. The workflow builds the app, deploys Hosting only, and writes the preview URL in the run summary. If setup is incomplete, it skips deployment and lists the missing setting names.
 
 ## Important data boundary
 
