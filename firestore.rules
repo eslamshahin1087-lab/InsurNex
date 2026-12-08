@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function member(o) {
+      return signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid)) && userDoc().orgId == o;
+    }
+
+    // مستند المستخدم: يُنشأ فقط مع مكتب يملكه نفس المستخدم في نفس العملية (batch)
+    match /users/{u} {
+      allow read: if signedIn() && request.auth.uid == u;
+      allow create: if signedIn() && request.auth.uid == u
+        && request.resource.data.role == 'owner'
+        && getAfter(/databases/$(db)/documents/organizations/$(request.resource.data.orgId)).data.ownerUid == request.auth.uid;
+      allow update: if signedIn() && request.auth.uid == u
+        && request.resource.data.orgId == resource.data.orgId
+        && request.resource.data.role == resource.data.role;
+    }
+
+    match /organizations/{o} {
+      allow read: if member(o);
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if member(o) && userDoc().role == 'owner';
+
+      // clients, policies, claims, operations ... معزولة لكل مكتب
+      match /{col}/{d} {
+        allow read, write: if member(o);
+      }
+    }
+    // كل ما عدا ذلك (بما فيها المجموعات القديمة) مغلق أمام تطبيقات العميل
+  }
+}

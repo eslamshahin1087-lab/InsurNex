@@ -1,0 +1,4 @@
+node_modules/
+*.apk
+serviceAccount*.json
+.env

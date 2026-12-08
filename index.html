@@ -1,0 +1,132 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>InsurNex — منظومة الوسيط</title><meta name="theme-color" content="#0F5C63"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E2A33;--teal:#0F5C63;--amber:#D9962B;--bg:#F1F4F3;--line:#DCE3E1;--red:#B3394A;--green:#2E7D5B;--mut:#5E7078}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:400 15px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}p{margin:0}.mut{color:var(--mut)}
+.auth{max-width:380px;margin:7vh auto;padding:0 20px}.auth .logo{font-size:30px;font-weight:700;color:var(--teal)}
+label{display:block;font-weight:500;margin:12px 0 4px;font-size:14px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;cursor:pointer;font-weight:500}
+.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}.btn.del{background:#fff;color:var(--red);border:1px solid var(--red)}.btn.sm{padding:4px 10px;font-size:13px}
+.link{background:none;border:0;color:var(--teal);cursor:pointer;padding:0;text-decoration:underline}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#fff;padding:20px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font-size:22px;font-weight:700;padding:0 10px 18px}.brand small{display:block;font-size:12px;font-weight:400;opacity:.65}
+nav{flex:1}nav button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:#cfdcd9;padding:10px;border-radius:6px;cursor:pointer;text-align:right;border-inline-start:3px solid transparent}
+nav button.on{background:rgba(255,255,255,.08);color:#fff;border-inline-start-color:var(--amber)}
+nav b{background:var(--amber);color:var(--ink);border-radius:9px;padding:0 7px;font-size:12px}
+.out{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:8px;cursor:pointer}
+main{padding:28px 32px;max-width:1100px;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:#fff;border-radius:8px}
+.stats div{padding:14px 16px;border-inline-start:1px solid var(--line)}.stats div:first-child{border:0}.stats strong{display:block;font-size:24px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse}
+th,td{padding:10px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:13px;color:var(--mut);font-weight:500}
+tbody tr[onclick]{cursor:pointer}tbody tr:hover{background:#f7faf9}tr:last-child td{border:0}
+.chip{border-radius:10px;padding:1px 10px;font-size:13px;color:#fff}.chip.r{background:var(--red)}.chip.a{background:var(--amber);color:var(--ink)}.chip.t{background:var(--teal)}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(14,42,51,.55);display:grid;place-items:center;padding:16px;z-index:5}
+.mbox{background:#fff;border-radius:10px;padding:22px;width:100%;max-width:460px;max-height:90vh;overflow:auto}.row{display:flex;gap:8px;margin-top:20px}
+#toast{position:fixed;bottom:80px;inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+@media(max-width:800px){#app{display:block}aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:4px;z-index:4}
+.brand,.out{display:none}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;border-inline-start:0;border-bottom:3px solid transparent}nav button.on{border-bottom-color:var(--amber)}
+main{padding:18px 14px 80px}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="auth" class="auth" hidden></div>
+<div id="app" hidden><aside><div class="brand">InsurNex<small id="orgName"></small></div><nav id="nav"></nav><button class="out" onclick="auth.signOut()">تسجيل الخروج</button></aside><main id="main"></main></div>
+<div id="modal" class="modal" hidden></div><div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// إعدادات مشروع Firebase: insurnex-8a9df (تطبيق الويب InsurNex-app)
+const CFG={apiKey:"AIzaSyDwK5wTwKfig2VJqtta6XZZ_RAWkVa8wT8",authDomain:"insurnex-8a9df.firebaseapp.com",projectId:"insurnex-8a9df",storageBucket:"insurnex-8a9df.firebasestorage.app",messagingSenderId:"487585634264",appId:"1:487585634264:web:dc1e8f82a2ca94bf8484ad"};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const days=d=>Math.ceil((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/864e5);
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addYear=s=>{const d=new Date(s+'T00:00:00');d.setFullYear(d.getFullYear()+1);d.setDate(d.getDate()-1);return ymd(d)};
+let auth,db,TS,unsubs=[];const S={view:'home',q:'',clients:[],policies:[],claims:[],operations:[],busy:false};
+function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t._t);t._t=setTimeout(()=>t.className='',3500)}
+const errMsg=e=>({'auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا البريد مسجّل بالفعل، سجّل الدخول','auth/weak-password':'كلمة المرور يجب ألا تقل عن 6 أحرف','auth/invalid-email':'صيغة البريد غير صحيحة','permission-denied':'لا تملك صلاحية لهذه العملية — تأكد من نشر firestore.rules'}[e.code]||e.message);
+const col=n=>db.collection(`organizations/${S.orgId}/${n}`);
+// ---------- الدخول ----------
+function showAuth(m){$('#app').hidden=true;$('#auth').hidden=false;const o=m==='office',s=m==='signup';
+$('#auth').innerHTML=`<div class="logo">InsurNex</div><p class="mut">منظومة مأتمتة لوسطاء ومكاتب التأمين</p>`+(m==='setup'?`<h2>الإعداد ناقص</h2><p>افتح index.html وضع apiKey الخاص بمشروع Firebase في المتغير CFG.</p>`:`<h2>${o?'أنشئ مكتبك':s?'حساب مكتب جديد':'تسجيل الدخول'}</h2>
+${o||s?`<label>اسم المكتب أو الوسيط</label><input id="org">`:''}${s?`<label>اسمك</label><input id="nm">`:''}
+${o?'':`<label>البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label>كلمة المرور</label><input id="pw" type="password" dir="ltr">`}
+<div class="row"><button class="btn" onclick="doAuth('${m}')">${o?'إنشاء المكتب':s?'إنشاء الحساب':'دخول'}</button></div>
+<p style="margin-top:16px">${s?`<button class="link" onclick="showAuth('login')">لدي حساب</button>`:o?`<button class="link" onclick="auth.signOut()">خروج</button>`:`<button class="link" onclick="showAuth('signup')">إنشاء حساب مكتب</button> · <button class="link" onclick="reset()">نسيت كلمة المرور</button>`}</p>`)}
+const g=i=>($('#'+i)?.value||'').trim();
+async function doAuth(m){try{if(m==='login')await auth.signInWithEmailAndPassword(g('em'),g('pw'));
+else if(m==='signup'){if(!g('org'))return toast('اكتب اسم المكتب');S.busy=true;const c=await auth.createUserWithEmailAndPassword(g('em'),g('pw'));await createOrg(c.user,g('org'),g('nm'));S.busy=false}
+else{if(!g('org'))return toast('اكتب اسم المكتب');await createOrg(auth.currentUser,g('org'))}}catch(e){S.busy=false;toast(errMsg(e))}}
+const reset=()=>g('em')?auth.sendPasswordResetEmail(g('em')).then(()=>toast('أُرسل رابط الاستعادة إلى بريدك')).catch(e=>toast(errMsg(e))):toast('اكتب بريدك أولًا');
+async function createOrg(u,name,nm){const oid=db.collection('organizations').doc().id,b=db.batch();
+b.set(db.doc('organizations/'+oid),{name,ownerUid:u.uid,createdAt:TS()});
+b.set(db.doc('users/'+u.uid),{orgId:oid,role:'owner',name:nm||'',email:u.email,createdAt:TS()});await b.commit();return boot(u)}
+async function boot(u){S.user=u;try{const d=await db.doc('users/'+u.uid).get();if(!d.exists)return showAuth('office');
+S.orgId=d.data().orgId;S.org=(await db.doc('organizations/'+S.orgId).get()).data();
+$('#auth').hidden=true;$('#app').hidden=false;$('#orgName').textContent=S.org.name;listen();render()}catch(e){toast(errMsg(e))}}
+function listen(){unsubs.forEach(f=>f());unsubs=['clients','policies','claims','operations'].map(n=>col(n).orderBy('createdAt','desc').limit(500).onSnapshot(s=>{S[n]=s.docs.map(d=>({id:d.id,...d.data()}));render();if(n==='policies')autoRenewals()},e=>toast(errMsg(e))))}
+// ---------- الأتمتة ----------
+const inflight=new Set();
+function autoRenewals(){const b=db.batch();let n=0;S.policies.forEach(p=>{const d=days(p.end);if(d>=0&&d<=30&&!p.renewalOp&&!inflight.has(p.id)){inflight.add(p.id);n++;
+b.set(col('operations').doc(),{kind:'تجديد',policyId:p.id,notes:'أُنشئت تلقائيًا — تنتهي الوثيقة بعد '+d+' يوم',status:'جديد',auto:true,createdAt:TS()});b.update(col('policies').doc(p.id),{renewalOp:true})}});
+if(n)b.commit().catch(e=>toast(errMsg(e)))}
+// ---------- النماذج ----------
+const DEF={
+clients:{t:'العملاء',one:'عميل',f:[['name','الاسم','text',1],['phone','الهاتف','tel'],['email','البريد','email'],['kind','النوع',['فرد','شركة']]]},
+policies:{t:'الوثائق',one:'وثيقة',f:[['clientId','العميل','client',1],['insurer','شركة التأمين','text',1],['line','الفرع',['سيارات','طبي','حياة','حريق','بحري','هندسي','مسؤولية','أخرى']],['number','رقم الوثيقة','text',1],['premium','القسط','number',1],['rate','نسبة العمولة %','number'],['start','تاريخ البداية','date',1],['end','تاريخ النهاية','date',1]]},
+claims:{t:'المطالبات',one:'مطالبة',f:[['policyId','الوثيقة','policy',1],['desc','وصف المطالبة','text',1],['amount','المبلغ المطالب','number'],['status','الحالة',['مفتوحة','قيد المراجعة','مدفوعة','مرفوضة']]]},
+operations:{t:'العمليات',one:'عملية',f:[['kind','النوع',['إصدار','ملحق','إلغاء','تجديد']],['policyId','الوثيقة','policy'],['notes','ملاحظات','text'],['status','الحالة',['جديد','قيد التنفيذ','منتهي']]]}};
+const cname=id=>(S.clients.find(c=>c.id===id)||{}).name||'—',pol=id=>S.policies.find(p=>p.id===id),plabel=p=>p?`${p.number} — ${cname(p.clientId)}`:'—';
+function openForm(n,id,pre){const D=DEF[n],v=id?S[n].find(x=>x.id===id):(pre||{});
+const fld=([k,l,t,r])=>{const x=v[k]??'',opt=t==='client'?S.clients.map(c=>[c.id,c.name]):t==='policy'?S.policies.map(p=>[p.id,plabel(p)]):Array.isArray(t)?t.map(a=>[a,a]):null;
+return `<label>${l}${r?' *':''}</label>`+(opt?`<select id="f_${k}"><option value="">—</option>${opt.map(([a,b])=>`<option value="${esc(a)}"${a===x?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="f_${k}" type="${t}" value="${esc(x)}">`)};
+$('#modal').innerHTML=`<div class="mbox"><h2 style="margin-top:0">${id?'تعديل':'إضافة'} ${D.one}</h2>${D.f.map(fld).join('')}<div class="row"><button class="btn" onclick="save('${n}','${id||''}')">حفظ</button><button class="btn alt" onclick="closeForm()">إلغاء</button>${id?`<button class="btn del" style="margin-inline-start:auto" onclick="del('${n}','${id}')">حذف</button>`:''}</div></div>`;
+$('#modal').hidden=false;if(n==='policies')$('#f_start').oninput=e=>{if(e.target.value)$('#f_end').value=addYear(e.target.value)}}
+const closeForm=()=>$('#modal').hidden=true;
+async function save(n,id){const d={};for(const[k,l,t,r]of DEF[n].f){const x=g('f_'+k);if(r&&!x)return toast('أكمل الحقل: '+l);d[k]=t==='number'?Number(x||0):x}
+if(n==='policies'){if(d.end<d.start)return toast('تاريخ النهاية قبل البداية');d.commission=Math.round(d.premium*(d.rate||0)/100);const o=id&&pol(id);if(!o||o.end!==d.end)d.renewalOp=false}
+try{id?await col(n).doc(id).update({...d,updatedAt:TS()}):await col(n).doc().set({...d,createdAt:TS(),createdBy:S.user.uid});closeForm();toast('تم الحفظ')}catch(e){toast(errMsg(e))}}
+async function del(n,id){if(confirm('حذف هذا السجل نهائيًا؟'))try{await col(n).doc(id).delete();closeForm()}catch(e){toast(errMsg(e))}}
+// ---------- العروض ----------
+const chip=d=>({h:d<0?'<span class="chip r">منتهية</span>':`<span class="chip ${d<=7?'r':d<=30?'a':'t'}">${d} يوم</span>`});
+const TBL={clients:{h:['الاسم','الهاتف','النوع','الوثائق'],r:c=>[c.name,c.phone||'—',c.kind||'—',S.policies.filter(p=>p.clientId===c.id).length]},
+policies:{h:['الرقم','العميل','الشركة','الفرع','القسط','المدة'],r:p=>[p.number,cname(p.clientId),p.insurer,p.line||'—',money(p.premium),chip(days(p.end))]},
+claims:{h:['الوصف','الوثيقة','المبلغ','الحالة'],r:c=>[c.desc,plabel(pol(c.policyId)),money(c.amount),c.status]},
+operations:{h:['النوع','الوثيقة','الحالة','ملاحظات'],r:o=>[o.kind+(o.auto?' (تلقائي)':''),plabel(pol(o.policyId)),o.status,o.notes||'']}};
+const cell=x=>`<td>${x&&x.h!==undefined?x.h:esc(x)}</td>`;
+const table=(h,rows,click)=>rows.length?`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([id,c])=>`<tr${click?` onclick="${click}('${id}')"`:''}>${c.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="tw empty">لا توجد بيانات بعد.</div>';
+const head=(t,btn)=>`<div class="top"><h1>${t}</h1>${btn||''}</div>`;
+const wa=p=>{const c=S.clients.find(x=>x.id===p.clientId)||{};let n=(c.phone||'').replace(/\D/g,'');if(n[0]==='0')n='20'+n.slice(1);return n?`https://wa.me/${n}?text=${encodeURIComponent(`مرحبًا ${c.name}، وثيقتكم رقم ${p.number} لدى ${p.insurer} تنتهي بتاريخ ${p.end}. هل ترغبون في التجديد؟`)}`:''};
+const soon=()=>S.policies.filter(p=>days(p.end)>=0&&days(p.end)<=30).sort((a,b)=>a.end>b.end?1:-1);
+const VIEWS={
+home(){const s=soon(),live=S.policies.filter(p=>days(p.end)>=0).length,open=S.claims.filter(c=>['مفتوحة','قيد المراجعة'].includes(c.status)).length,due=S.policies.filter(p=>!p.commissionPaid).reduce((a,p)=>a+(p.commission||0),0),ops=S.operations.filter(o=>o.status!=='منتهي');
+return head('يحتاج تدخلك')+`<div class="stats"><div><strong>${live}</strong>وثيقة سارية</div><div><strong>${s.length}</strong>تنتهي خلال 30 يومًا</div><div><strong>${open}</strong>مطالبة مفتوحة</div><div><strong>${money(due)}</strong>عمولات غير محصّلة</div></div>
+<h2>تجديدات قريبة</h2>`+table(['الوثيقة','الشركة','تنتهي','المتبقي'],s.map(p=>[p.id,[plabel(p),p.insurer,p.end,chip(days(p.end))]]),"openPol")+`<h2>عمليات مفتوحة</h2>`+table(['النوع','الوثيقة','الحالة'],ops.map(o=>[o.id,[o.kind+(o.auto?' (تلقائي)':''),plabel(pol(o.policyId)),o.status]]),"openOp")},
+renewals(){const r=S.policies.filter(p=>days(p.end)<=90&&days(p.end)>=-30).sort((a,b)=>a.end>b.end?1:-1);
+return head('التجديدات')+`<p class="mut" style="margin-bottom:12px">الوثائق المنتهية أو التي ستنتهي خلال 90 يومًا. يُنشأ أمر تجديد تلقائيًا قبل 30 يومًا.</p>`+table(['الوثيقة','الشركة','تنتهي','المتبقي',''],r.map(p=>[p.id,[plabel(p),p.insurer,p.end,chip(days(p.end)),{h:`${wa(p)?`<a class="btn sm alt" href="${wa(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">تذكير واتساب</a> `:''}<button class="btn sm" onclick="event.stopPropagation();renew('${p.id}')">جدّد</button>`}]]),"openPol")},
+commissions(){const t=S.policies.reduce((a,p)=>a+(p.commission||0),0),paid=S.policies.filter(p=>p.commissionPaid).reduce((a,p)=>a+(p.commission||0),0);
+return head('العمولات')+`<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div><strong>${money(t)}</strong>الإجمالي</div><div><strong>${money(paid)}</strong>محصّلة</div><div><strong>${money(t-paid)}</strong>مستحقة</div></div><h2>التفاصيل</h2>`+table(['الوثيقة','الشركة','القسط','النسبة','العمولة','محصّلة'],S.policies.map(p=>[p.id,[plabel(p),p.insurer,money(p.premium),(p.rate||0)+'%',money(p.commission),{h:`<input type="checkbox" style="width:auto" ${p.commissionPaid?'checked':''} onclick="event.stopPropagation()" onchange="payComm('${p.id}',this.checked)">`}]]))},
+reports(){const grp=k=>{const m={};S.policies.forEach(p=>{const x=m[p[k]||'—']??={n:0,pr:0,cm:0};x.n++;x.pr+=p.premium||0;x.cm+=p.commission||0});return table([k==='insurer'?'الشركة':'الفرع','عدد الوثائق','إجمالي الأقساط','العمولات'],Object.entries(m).sort((a,b)=>b[1].pr-a[1].pr).map(([a,x])=>[a,[a,x.n,money(x.pr),money(x.cm)]]))};
+return head('التقارير','<button class="btn alt" onclick="csv()">تصدير الوثائق CSV</button>')+'<h2>حسب شركة التأمين</h2>'+grp('insurer')+'<h2>حسب الفرع</h2>'+grp('line')}};
+['clients','policies','claims','operations'].forEach(n=>VIEWS[n]=()=>{const q=S.q.toLowerCase(),T=TBL[n],rows=S[n].map(x=>[x.id,T.r(x)]).filter(([,c])=>!q||c.map(y=>y&&y.h!==undefined?'':y).join(' ').toLowerCase().includes(q));
+return head(DEF[n].t,`<div style="display:flex;gap:8px"><input placeholder="بحث" value="${esc(S.q)}" oninput="S.q=this.value;render(1)" style="width:160px"><button class="btn" onclick="openForm('${n}')">إضافة ${DEF[n].one}</button></div>`)+table(T.h,rows,'open_'+n)});
+['clients','policies','claims','operations'].forEach(n=>window['open_'+n]=id=>openForm(n,id));window.openPol=id=>openForm('policies',id);window.openOp=id=>openForm('operations',id);
+const NAV=[['home','الرئيسية'],['clients','العملاء'],['policies','الوثائق'],['operations','العمليات'],['renewals','التجديدات'],['claims','المطالبات'],['commissions','العمولات'],['reports','التقارير']];
+function go(v){S.view=v;S.q='';render()}
+function render(keep){if(!S.orgId)return;const f=document.activeElement,id=f&&f.id;$('#nav').innerHTML=NAV.map(([k,l])=>`<button class="${S.view===k?'on':''}" onclick="go('${k}')">${l}${k==='renewals'&&soon().length?`<b>${soon().length}</b>`:''}</button>`).join('');
+$('#main').innerHTML=VIEWS[S.view]();if(keep){const i=$('#main input');if(i){i.focus();i.setSelectionRange(99,99)}}}
+const payComm=(id,v)=>col('policies').doc(id).update({commissionPaid:v}).catch(e=>toast(errMsg(e)));
+function renew(id){const p=pol(id);openForm('policies',null,{clientId:p.clientId,insurer:p.insurer,line:p.line,premium:p.premium,rate:p.rate,start:p.end,end:addYear(p.end)})}
+function csv(){const r=[['الرقم','العميل','الشركة','الفرع','القسط','العمولة','البداية','النهاية'],...S.policies.map(p=>[p.number,cname(p.clientId),p.insurer,p.line,p.premium,p.commission,p.start,p.end])];
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));a.download='policies.csv';a.click()}
+if(CFG.apiKey.startsWith('PASTE'))showAuth('setup');else{firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();TS=firebase.firestore.FieldValue.serverTimestamp;
+auth.onAuthStateChanged(u=>{if(S.busy)return;if(u)boot(u);else{unsubs.forEach(f=>f());S.orgId=null;showAuth('login')}})}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>

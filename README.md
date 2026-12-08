@@ -1,2 +1,22 @@
 # InsurNex
-Professional Insurance Broker Management &amp; CRM Platform
+
+منظومة مأتمتة لوسطاء ومكاتب التأمين (للوسيط وليس للعميل) — PWA بملف واحد + Firebase (خطة Spark المجانية) + GitHub Pages.
+
+## الأقسام
+الرئيسية · العملاء · الوثائق · العمليات · التجديدات · المطالبات · العمولات · التقارير
+
+## الأتمتة الحالية
+- حساب العمولة تلقائيًا عند حفظ الوثيقة (القسط × النسبة).
+- تعبئة تاريخ نهاية الوثيقة تلقائيًا (سنة من البداية).
+- إنشاء أمر "تجديد" في العمليات تلقائيًا قبل 30 يومًا من الانتهاء.
+- تذكير واتساب جاهز للعميل، وزر "جدّد" يُنشئ وثيقة التجديد معبّأة.
+
+## الإعداد
+1. إعدادات Firebase موضوعة بالفعل في `CFG` داخل `index.html`.
+2. Authentication ← فعّل Email/Password.
+3. انشر القواعد: `firebase deploy --only firestore` أو الصقها في Firestore ← Rules.
+4. فعّل GitHub Pages: Settings ← Pages ← Source: GitHub Actions.
+
+## هيكل البيانات
+`users/{uid}` ← `{orgId, role}` · `organizations/{orgId}` · وتحتها: `clients` `policies` `claims` `operations`.
+البيانات القديمة في المشروع (مثل `activities`) لا يُلمس منها شيء، وتظل مغلقة أمام تطبيقات العميل بحكم القواعد.
