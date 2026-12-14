@@ -31,6 +31,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate inline application JavaScript
+        run: |
+          node -e 'const fs=require("fs"); const match=fs.readFileSync("index.html","utf8").match(/<script>([\s\S]*?)<\/script>\s*<\/body>/); if(!match) throw new Error("Inline application script was not found"); new Function(match[1]);'
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
@@ -41,3 +44,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
