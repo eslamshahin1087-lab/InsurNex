@@ -28,6 +28,47 @@ service cloud.firestore {
         allow read, write: if member(o);
       }
     }
+
+    // Root collections consumed by the consent-gated iNex lead integration.
+    // The integration's service account writes through IAM; these rules govern
+    // signed-in InsurNex users reading and managing records within their office.
+    match /leads/{leadId} {
+      allow read: if member(resource.data.organizationId);
+      allow create: if member(request.resource.data.organizationId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if member(resource.data.organizationId)
+        && request.resource.data.organizationId == resource.data.organizationId;
+      allow delete: if member(resource.data.organizationId) && userDoc().role == 'owner';
+    }
+
+    match /leadActivities/{activityId} {
+      allow read: if member(resource.data.organizationId);
+      allow create: if member(request.resource.data.organizationId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /tasks/{taskId} {
+      allow read: if member(resource.data.organizationId);
+      allow create: if member(request.resource.data.organizationId)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if member(resource.data.organizationId)
+        && request.resource.data.organizationId == resource.data.organizationId;
+      allow delete: if member(resource.data.organizationId) && userDoc().role == 'owner';
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn()
+        && request.auth.uid == resource.data.userId
+        && member(resource.data.organizationId);
+      allow update: if signedIn()
+        && request.auth.uid == resource.data.userId
+        && member(resource.data.organizationId)
+        && request.resource.data.organizationId == resource.data.organizationId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt']);
+      allow create, delete: if false;
+    }
     // كل ما عدا ذلك (بما فيها المجموعات القديمة) مغلق أمام تطبيقات العميل
   }
 }
+
