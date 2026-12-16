@@ -78,6 +78,7 @@ if(result.startsWith('＋ إضافة '))result='＋ Add '+(ENGLISH[result.slice(
 if(result.startsWith('＋ إنشاء '))result='＋ Create '+(ENGLISH[result.slice('＋ إنشاء '.length)]||result.slice('＋ إنشاء '.length));
 if(result.endsWith(' (تلقائي)'))result=(ENGLISH[result.slice(0,-' (تلقائي)'.length)]||result.slice(0,-' (تلقائي)'.length))+' (Automatic)';
 if(result.endsWith(' ج.م'))result=result.slice(0,-' ج.م'.length)+' EGP';
+if(result.endsWith(' يومًا'))result=result.slice(0,-' يومًا'.length)+' days';else if(result.endsWith(' يوم'))result=result.slice(0,-' يوم'.length)+' days';
 return result===trimmed?value:lead+result+trail}
 function localizeNode(node){if(node.nodeType===3){const parent=node.parentElement;if(!parent||['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName))return;let rec=originalText.get(node);if(!rec)rec={source:node.nodeValue,applied:null};else if(node.nodeValue!==rec.applied)rec.source=node.nodeValue;const next=currentLanguage==='en'?translateString(rec.source):rec.source;rec.applied=next;originalText.set(node,rec);if(node.nodeValue!==next)node.nodeValue=next;return}
 if(node.nodeType!==1||['SCRIPT','STYLE','NOSCRIPT'].includes(node.tagName))return;
