@@ -56,14 +56,21 @@ const ENGLISH=Object.freeze({"ابحث في العملاء والوثائق وا
 const ENTRIES=Object.entries(ENGLISH).sort((a,b)=>b[0].length-a[0].length);
 let currentLanguage=document.documentElement.lang==='en'?'en':'ar';
 const originalText=new WeakMap(),originalAttributes=new WeakMap();
-function translateString(value){const lead=(value.match(/^\\s*/)||[''])[0],trail=(value.match(/\\s*$/)||[''])[0],trimmed=value.trim();if(!trimmed)return value;if(ENGLISH[trimmed])return lead+ENGLISH[trimmed]+trail;
-let m=trimmed.match(/^(\\d+)\\s+يوم$/);if(m)return lead+m[1]+' days'+trail;
-m=trimmed.match(/^من أصل (\\d+) وثيقة$/);if(m)return lead+m[1]+' policies'+trail;
-m=trimmed.match(/^وثيقة تنتهي خلال (\\d+) يومًا$/);if(m)return lead+'Policy expires in '+m[1]+' days'+trail;
-m=trimmed.match(/^مطالبة بلا تحديث منذ (\\d+) يومًا$/);if(m)return lead+'Claim has not been updated for '+m[1]+' days'+trail;
+function translateString(value){const lead=value.slice(0,value.indexOf(value.trim())),trimmed=value.trim(),trail=value.slice(value.indexOf(value.trim())+trimmed.length);if(!trimmed)return value;if(ENGLISH[trimmed])return lead+ENGLISH[trimmed]+trail;
+let m=trimmed.match(/^([0-9]+) يوم$/);if(m)return lead+m[1]+' days'+trail;
+m=trimmed.match(/^من أصل ([0-9]+) وثيقة$/);if(m)return lead+m[1]+' policies'+trail;
+m=trimmed.match(/^وثيقة تنتهي خلال ([0-9]+) يومًا$/);if(m)return lead+'Policy expires in '+m[1]+' days'+trail;
+m=trimmed.match(/^مطالبة بلا تحديث منذ ([0-9]+) يومًا$/);if(m)return lead+'Claim has not been updated for '+m[1]+' days'+trail;
 m=trimmed.match(/^المسؤول: (.*?) · الموعد: (.*?)$/);if(m)return lead+'Assigned to: '+m[1]+' · Due: '+m[2]+trail;
-m=trimmed.match(/^مرتبط بـ (.*?) · (.*?)$/);if(m)return lead+'Linked to '+translateString(m[1])+' · '+m[2]+trail;
-return value}
+m=trimmed.match(/^مرتبط بـ (.*?) · (.*?)$/);if(m)return lead+'Linked to '+(ENGLISH[m[1]]||m[1])+' · '+m[2]+trail;
+let result=trimmed;
+result=result.replace(/^المصدر: /,'Source: ').replace(' · المرحلة: ',' · Stage: ').replace(' · الموعد: ',' · Due: ');
+if(result.startsWith('العملاء ('))result='Clients ('+result.slice('العملاء ('.length);
+else if(result.startsWith('العملاء المحتملون ('))result='Prospects ('+result.slice('العملاء المحتملون ('.length);
+else if(result.startsWith('الوثائق ('))result='Policies ('+result.slice('الوثائق ('.length);
+if(result.endsWith(' (تلقائي)'))result=(ENGLISH[result.slice(0,-' (تلقائي)'.length)]||result.slice(0,-' (تلقائي)'.length))+' (Automatic)';
+if(result.endsWith(' ج.م'))result=result.slice(0,-' ج.م'.length)+' EGP';
+return result===trimmed?value:lead+result+trail}
 function localizeNode(node){if(node.nodeType===3){const parent=node.parentElement;if(!parent||['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName))return;let rec=originalText.get(node);if(!rec)rec={source:node.nodeValue,applied:null};else if(node.nodeValue!==rec.applied)rec.source=node.nodeValue;const next=currentLanguage==='en'?translateString(rec.source):rec.source;rec.applied=next;originalText.set(node,rec);if(node.nodeValue!==next)node.nodeValue=next;return}
 if(node.nodeType!==1||['SCRIPT','STYLE','NOSCRIPT'].includes(node.tagName))return;
 for(const name of ['placeholder','title','aria-label','aria-description','alt']){if(!node.hasAttribute(name))continue;let records=originalAttributes.get(node);if(!records){records={};originalAttributes.set(node,records)}const now=node.getAttribute(name),rec=records[name];if(!rec)records[name]={source:now,applied:null};else if(now!==rec.applied)rec.source=now;const entry=records[name],next=currentLanguage==='en'?translateString(entry.source):entry.source;entry.applied=next;if(now!==next)node.setAttribute(name,next)}
@@ -125,7 +132,7 @@ const closeForm=()=>$('#modal').hidden=true;
 async function save(n,id){const d={};for(const[k,l,t,r]of DEF[n].f){const x=g('f_'+k);if(r&&!x)return toast('أكمل الحقل: '+l);d[k]=t==='number'?Number(x||0):x}
 if(n==='policies'){if(d.end<d.start)return toast('تاريخ النهاية قبل البداية');d.commission=Math.round(d.premium*(d.rate||0)/100);const o=id&&pol(id);if(!o||o.end!==d.end)d.renewalOp=false}
 try{id?await col(n).doc(id).update({...d,updatedAt:TS()}):await col(n).doc().set({...d,createdAt:TS(),createdBy:S.user.uid});closeForm();toast('تم الحفظ')}catch(e){toast(errMsg(e))}}
-async function del(n,id){if(confirm('حذف هذا السجل نهائيًا؟'))try{await col(n).doc(id).delete();closeForm()}catch(e){toast(errMsg(e))}}
+async function del(n,id){if(confirm(currentLanguage==='en'?'Permanently delete this record?':'حذف هذا السجل نهائيًا؟'))try{await col(n).doc(id).delete();closeForm()}catch(e){toast(errMsg(e))}}
 // ---------- العروض ----------
 const chip=d=>({h:d<0?'<span class="chip r">منتهية</span>':`<span class="chip ${d<=7?'r':d<=30?'a':'t'}">${d} يوم</span>`});
 const TBL={clients:{h:['الاسم','الهاتف','النوع','الوثائق'],r:c=>[c.name,c.phone||'—',c.kind||'—',S.policies.filter(p=>p.clientId===c.id).length]},
@@ -193,7 +200,7 @@ function renderTaskRelated(){const type=g('taskRelatedType'),box=$('#taskRelated
 async function saveTask(){const title=g('taskTitle');if(!title)return toast('اكتب عنوان الإجراء');const type=g('taskRelatedType'),id=g('taskRelatedId'),related=type&&id?type==='client'?S.clients.find(x=>x.id===id):type==='policy'?S.policies.find(x=>x.id===id):S.claims.find(x=>x.id===id):null;try{await db.collection('tasks').add({organizationId:S.orgId,title,description:g('taskDescription'),category:g('taskCategory'),priority:g('taskPriority'),status:'open',dueDate:g('taskDue')||ymd(new Date()),...(type&&id?{relatedType:type,relatedId:id,relatedTitle:type==='policy'?plabel(related):related?.name||related?.desc||''}:{}),assignedTo:S.user.uid,assignedToName:S.user.displayName||S.user.email||'',createdBy:S.user.uid,sourceSystem:'InsurNex',createdAt:TS(),updatedAt:TS()});closeForm();toast('تم إنشاء الإجراء')}catch(e){toast(errMsg(e))}}
 const payComm=(id,v)=>col('policies').doc(id).update({commissionPaid:v}).catch(e=>toast(errMsg(e)));
 function renew(id){const p=pol(id);openForm('policies',null,{clientId:p.clientId,insurer:p.insurer,line:p.line,premium:p.premium,rate:p.rate,start:p.end,end:addYear(p.end)})}
-function csv(){const r=[['الرقم','العميل','الشركة','الفرع','القسط','العمولة','البداية','النهاية'],...S.policies.map(p=>[p.number,cname(p.clientId),p.insurer,p.line,p.premium,p.commission,p.start,p.end])];
+function csv(){const r=[currentLanguage==='en'?['Policy no.','Client','Insurer','Line of business','Premium','Commission','Start date','End date']:['الرقم','العميل','الشركة','الفرع','القسط','العمولة','البداية','النهاية'],...S.policies.map(p=>[p.number,cname(p.clientId),p.insurer,p.line,p.premium,p.commission,p.start,p.end])];
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));a.download='policies.csv';a.click()}
 if(CFG.apiKey.startsWith('PASTE'))showAuth('setup');else{firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();TS=firebase.firestore.FieldValue.serverTimestamp;
 auth.onAuthStateChanged(u=>{if(S.busy)return;if(u)boot(u);else{unsubs.forEach(f=>f());S.orgId=null;showAuth('login')}})}
