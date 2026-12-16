@@ -2,6 +2,11 @@
 
 منظومة مأتمتة لوسطاء ومكاتب التأمين (للوسيط وليس للعميل) — PWA بملف واحد + Firebase (خطة Spark المجانية) + GitHub Pages.
 
+## الهوية والروابط المعتمدة
+- رابط الواجهة الرسمي: [InsurNex على GitHub Pages](https://eslamshahin1087-lab.github.io/InsurNex/).
+- مشروع Firebase والمرجع الحالي لبيانات Firestore: [قاعدة بيانات InsurNex](https://console.firebase.google.com/project/insurnex-8a9df/firestore/databases/-default-/data/~2Factivities~2F0jYCvKQ0h42ew2AaOvfn) — معرّف المشروع `insurnex-8a9df`.
+- الهوية الأساسية موثقة في [DESIGN_BASELINE.md](DESIGN_BASELINE.md)، وتعليمات التطوير في [AGENTS.md](AGENTS.md).
+
 ## الأقسام الحالية
 الرئيسية · العملاء · العملاء المحتملون · الوثائق · مركز العمليات · التجديدات · المطالبات · المالية والعمولات · التقارير · التنبيهات · البحث الشامل
 
